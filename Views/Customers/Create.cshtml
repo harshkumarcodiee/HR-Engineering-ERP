@@ -1,0 +1,40 @@
+﻿@model HREngineeringERP.Models.Customer
+
+<h2>Add Customer</h2>
+
+<form asp-action="Create">
+
+    <div class="mb-3">
+        <label asp-for="CustomerName"></label>
+        <input asp-for="CustomerName"
+               class="form-control" />
+        <span asp-validation-for="CustomerName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber"
+               class="form-control" />
+        <span asp-validation-for="PhoneNumber"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address"></label>
+        <textarea asp-for="Address"
+                  class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PendingAmount"></label>
+        <input asp-for="PendingAmount"
+               class="form-control" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save
+    </button>
+
+</form>

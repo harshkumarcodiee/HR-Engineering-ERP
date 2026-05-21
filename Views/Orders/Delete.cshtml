@@ -1,0 +1,33 @@
+﻿@model HREngineeringERP.Models.Order
+
+<h2>Delete Order</h2>
+
+<h4>
+    Are you sure you want to delete this order?
+</h4>
+
+<hr />
+
+<p>
+
+    <strong>
+        @Model.CustomerName
+    </strong>
+
+</p>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit"
+            class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

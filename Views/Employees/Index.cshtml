@@ -1,0 +1,47 @@
+﻿@model List<HREngineeringERP.Models.Employee>
+
+<h2>Employees</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+    Add Employee
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Designation</th>
+
+            <th>Salary</th>
+
+            <th>Phone</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var emp in Model)
+        {
+            <tr>
+
+                <td>@emp.EmployeeName</td>
+
+                <td>@emp.Designation</td>
+
+                <td>@emp.Salary</td>
+
+                <td>@emp.PhoneNumber</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

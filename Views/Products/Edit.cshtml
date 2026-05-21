@@ -1,0 +1,57 @@
+﻿@model HREngineeringERP.Models.Product
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Product Name</label>
+
+        <input asp-for="ProductName"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Product Type</label>
+
+        <input asp-for="ProductType"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cost Price</label>
+
+        <input asp-for="CostPrice"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Selling Price</label>
+
+        <input asp-for="SellingPrice"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Stock Quantity</label>
+
+        <input asp-for="StockQuantity"
+               class="form-control" />
+    </div>
+    <div class="mb-3">
+
+        <label>Minimum Stock</label>
+
+        <input asp-for="MinimumStock"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Update
+    </button>
+
+</form>

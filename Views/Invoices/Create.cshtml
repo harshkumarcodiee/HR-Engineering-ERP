@@ -1,0 +1,92 @@
+﻿@model HREngineeringERP.ViewModels.InvoiceViewModel
+
+<h2 class="mb-4">
+    Generate Invoice
+</h2>
+
+<form asp-action="GenerateInvoice"
+      method="post">
+
+    <input type="hidden"
+           asp-for="Order.Id" />
+    <input type="hidden"
+           asp-for="Order.CustomerName" />
+
+    <input type="hidden"
+           asp-for="Order.OrderDate" />
+
+    <input type="hidden"
+           asp-for="Order.TotalAmount" />
+
+    <!-- BILL TO -->
+
+    <div class="mb-3">
+
+        <label>Bill To</label>
+
+        <textarea asp-for="BillTo"
+                  class="form-control">
+        </textarea>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Bill To GST</label>
+
+        <input asp-for="BillToGST"
+               class="form-control" />
+
+    </div>
+
+    <!-- SHIP TO -->
+
+    <div class="mb-3">
+
+        <label>Ship To</label>
+
+        <textarea asp-for="ShipTo"
+                  class="form-control">
+        </textarea>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Ship To GST</label>
+
+        <input asp-for="ShipToGST"
+               class="form-control" />
+
+    </div>
+
+    <!-- INVOICE -->
+
+    <div class="mb-3">
+
+        <label>Invoice Number</label>
+
+        <input asp-for="InvoiceNumber"
+               class="form-control"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Invoice Date</label>
+
+        <input asp-for="InvoiceDate"
+               type="date"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Generate PDF Invoice
+
+    </button>
+
+</form>

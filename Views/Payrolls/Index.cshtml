@@ -1,0 +1,59 @@
+﻿@model List<HREngineeringERP.Models.Payroll>
+
+<h2>Payroll</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+    Generate Payroll
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Employee</th>
+
+            <th>Month</th>
+
+            <th>Year</th>
+
+            <th>Working Days</th>
+
+            <th>Working Hours</th>
+
+            <th>Final Salary</th>
+
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Employee?.EmployeeName</td>
+
+                <td>@item.Month</td>
+
+                <td>@item.Year</td>
+
+                <td>@item.TotalWorkingDays</td>
+
+                <td>@item.TotalWorkingHours</td>
+
+                <td>₹ @item.FinalSalary</td>
+
+                <td>@item.PaymentStatus</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

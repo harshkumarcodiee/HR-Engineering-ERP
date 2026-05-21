@@ -1,0 +1,50 @@
+﻿@model HREngineeringERP.Models.Payroll
+
+<h2>Generate Payroll</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label>Employee</label>
+
+        <select asp-for="EmployeeId"
+                asp-items="ViewBag.Employees"
+                class="form-control">
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Month</label>
+
+        <input asp-for="Month"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Year</label>
+
+        <input asp-for="Year"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Basic Salary</label>
+
+        <input asp-for="BasicSalary"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Generate Salary
+    </button>
+
+</form>

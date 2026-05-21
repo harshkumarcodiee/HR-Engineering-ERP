@@ -1,0 +1,58 @@
+﻿@model HREngineeringERP.ViewModels.CustomerLedgerViewModel
+
+<h2>
+    Customer Ledger
+</h2>
+
+<hr />
+
+<h4>
+    @Model.CustomerName
+</h4>
+
+<p>
+    Total Invoice Value :
+    ₹ @Model.TotalInvoices
+</p>
+
+<p>
+    Pending Amount :
+    ₹ @Model.PendingAmount
+</p>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Invoice No</th>
+            <th>Date</th>
+            <th>Total</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var invoice in Model.Invoices)
+        {
+            <tr>
+
+                <td>
+                    @invoice.InvoiceNumber
+                </td>
+
+                <td>
+                    @invoice.InvoiceDate
+                </td>
+
+                <td>
+                    ₹ @invoice.FinalTotal
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,76 @@
+﻿@model List<HREngineeringERP.Models.Invoice>
+
+<h2>Invoices</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Customer</th>
+
+            <th>SubTotal</th>
+
+            <th>CGST</th>
+
+            <th>SGST</th>
+
+            <th>Final Amount</th>
+
+            <th>Date</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var invoice in Model)
+        {
+            <tr>
+
+                <td>
+                    @invoice.BillTo
+                </td>
+
+                <td>
+                    ₹ @invoice.SubTotal
+                </td>
+
+                <td>
+                    ₹ @invoice.CGST
+                </td>
+
+                <td>
+                    ₹ @invoice.SGST
+                </td>
+
+                <td>
+                    ₹ @invoice.FinalTotal
+                </td>
+
+                <td>
+                    @invoice.InvoiceDate
+                </td>
+
+                <td>
+
+                    <a asp-action="Print"
+                       asp-route-id="@invoice.Id"
+                       class="btn btn-success">
+
+                        PDF
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

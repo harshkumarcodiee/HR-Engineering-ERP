@@ -1,0 +1,60 @@
+﻿@model HREngineeringERP.Models.Attendance
+
+<h2>Add Attendance</h2>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+
+        @ViewBag.Error
+
+    </div>
+}
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label>Employee</label>
+
+        <select asp-for="EmployeeId"
+                asp-items="ViewBag.Employees"
+                class="form-control">
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Check In Time</label>
+
+        <input asp-for="CheckInTime"
+               type="time"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Check Out Time</label>
+
+        <input asp-for="CheckOutTime"
+               type="time"
+               class="form-control" />
+
+    </div>
+    <div class="mb-3">
+
+        <label>Attendance Date</label>
+
+        <input asp-for="AttendanceDate"
+               type="date"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save
+    </button>
+
+</form>

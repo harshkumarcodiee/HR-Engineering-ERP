@@ -1,0 +1,88 @@
+﻿@model HREngineeringERP.ViewModels.DashboardViewModel
+
+<h2 class="mb-4">
+    Monthly Reports
+</h2>
+
+<form method="get" class="mb-4">
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <select name="month"
+                    class="form-control">
+
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i">
+
+                        @(new System.Globalization
+                                            .CultureInfo("en-US")
+                                            .DateTimeFormat
+                                            .GetMonthName(i))
+
+                </option>
+                                }
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Filter
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+<a href="/Reports/ExportOrders"
+   class="btn btn-success mb-3">
+
+    Export Orders Excel
+
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Total Orders</th>
+        <td>@Model.TotalOrders</td>
+    </tr>
+
+    <tr>
+        <th>Pending Orders</th>
+        <td>@Model.PendingOrders</td>
+    </tr>
+
+    <tr>
+        <th>Completed Orders</th>
+        <td>@Model.CompletedOrders</td>
+    </tr>
+
+    <tr>
+        <th>Total Sales</th>
+        <td>₹ @Model.TotalSales</td>
+    </tr>
+
+    <tr>
+        <th>Total Expenses</th>
+        <td>₹ @Model.TotalExpenses</td>
+    </tr>
+
+    <tr>
+        <th>Pending Bills</th>
+        <td>₹ @Model.PendingBills</td>
+    </tr>
+
+    <tr>
+        <th>GST Collected</th>
+        <td>₹ @ViewBag.GSTCollected</td>
+    </tr>
+
+</table>

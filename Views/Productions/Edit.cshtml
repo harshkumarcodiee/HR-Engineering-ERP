@@ -1,0 +1,43 @@
+﻿@model HREngineeringERP.Models.Production
+
+<h2>Edit Production</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+
+        <label>Product</label>
+
+        <select asp-for="ProductId"
+                asp-items="ViewBag.Products"
+                class="form-control">
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Quantity Produced</label>
+
+        <input asp-for="QuantityProduced"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Production Cost</label>
+
+        <input asp-for="ProductionCost"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Update
+    </button>
+
+</form>

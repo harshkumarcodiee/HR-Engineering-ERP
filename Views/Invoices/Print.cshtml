@@ -1,0 +1,102 @@
+﻿@model HREngineeringERP.Models.Invoice
+
+<h2>HR Engineering</h2>
+
+<hr />
+
+<h4>
+    Customer:
+    @Model.BillTo
+</h4>
+
+<p>
+    Invoice Number:
+    @Model.InvoiceNumber
+</p>
+
+<p>
+    Date:
+    @Model.InvoiceDate
+</p>
+
+<hr />
+
+<h4>Order Items</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Product</th>
+
+            <th>Quantity</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (ViewBag.OrderItems != null)
+        {
+            foreach (var item in ViewBag.OrderItems)
+            {
+                <tr>
+
+                    <td>@item.ProductName</td>
+
+                    <td>@item.Quantity</td>
+
+                </tr>
+            }
+        }
+
+    </tbody>
+
+</table>
+
+<hr />
+
+<table class="table table-bordered">
+
+    <tr>
+
+        <th>Subtotal</th>
+
+        <td>₹ @Model.SubTotal</td>
+
+    </tr>
+
+    <tr>
+
+        <th>CGST</th>
+
+        <td>₹ @Model.CGST</td>
+
+    </tr>
+
+    <tr>
+
+        <th>SGST</th>
+
+        <td>₹ @Model.SGST</td>
+
+    </tr>
+
+    <tr>
+
+        <th>Final Amount</th>
+
+        <td>₹ @Model.FinalTotal</td>
+
+    </tr>
+
+</table>
+
+<h4 class="mt-4">
+
+    Thank You
+
+</h4>

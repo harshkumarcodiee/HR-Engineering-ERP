@@ -1,0 +1,311 @@
+﻿@model HREngineeringERP.ViewModels.DashboardViewModel
+
+<h2 class="mb-4">
+    Monthly Dashboard
+</h2>
+
+<form method="get" class="mb-4">
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <select name="month"
+                    class="form-control">
+
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i"
+                            selected="@(i == Model.SelectedMonth)">
+
+                        @(new System.Globalization.CultureInfo("en-US")
+                                            .DateTimeFormat
+                                            .GetMonthName(i))
+
+                </option>
+                                }
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Filter
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+
+                <h5>Total Orders</h5>
+
+                <h3>@Model.TotalOrders</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-warning text-dark">
+
+            <div class="card-body">
+
+                <h5>Pending Orders</h5>
+
+                <h3>@Model.PendingOrders</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h5>Completed Orders</h5>
+
+                <h3>@Model.CompletedOrders</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-danger text-white">
+
+            <div class="card-body">
+
+                <h5>Pending Bills</h5>
+
+                <h3>₹ @Model.PendingBills</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <div class="col-md-6">
+
+        <canvas id="salesChart"></canvas>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <canvas id="expenseChart"></canvas>
+
+    </div>
+
+</div>
+
+<hr />
+
+<h3 class="mt-4">
+    Notifications & Alerts
+</h3>
+
+<div class="row">
+
+    <!-- LOW STOCK -->
+
+    <div class="col-md-4">
+
+        <div class="card border-danger mb-3">
+
+            <div class="card-header bg-danger text-white">
+
+                Low Stock
+
+            </div>
+
+            <div class="card-body">
+
+                @if (ViewBag.LowStockProducts != null &&
+                                ViewBag.LowStockProducts.Count > 0)
+                {
+                    <ul>
+
+                        @foreach (var item in ViewBag.LowStockProducts)
+                        {
+                            <li>
+
+                                @item.ProductName
+                                -
+                                Stock:
+                                @item.StockQuantity
+
+                            </li>
+                        }
+
+                    </ul>
+                }
+                else
+                {
+                    <p>No low stock items.</p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PENDING ORDERS -->
+
+    <div class="col-md-4">
+
+        <div class="card border-warning mb-3">
+
+            <div class="card-header bg-warning">
+
+                Pending Orders
+
+            </div>
+
+            <div class="card-body">
+
+                @if (ViewBag.PendingOrdersList != null &&
+                                ViewBag.PendingOrdersList.Count > 0)
+                {
+                    <ul>
+
+                        @foreach (var item in ViewBag.PendingOrdersList)
+                        {
+                            <li>
+
+                                @item.CustomerName
+
+                            </li>
+                        }
+
+                    </ul>
+                }
+                else
+                {
+                    <p>No pending orders.</p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PENDING BILLS -->
+
+    <div class="col-md-4">
+
+        <div class="card border-primary mb-3">
+
+            <div class="card-header bg-primary text-white">
+
+                Pending Bills
+
+            </div>
+
+            <div class="card-body">
+
+                @if (ViewBag.PendingBillsList != null &&
+                                ViewBag.PendingBillsList.Count > 0)
+                {
+                    <ul>
+
+                        @foreach (var item in ViewBag.PendingBillsList)
+                        {
+                            <li>
+
+                                @item.CustomerName
+                                -
+                                ₹ @item.PendingAmount
+
+                            </li>
+                        }
+
+                    </ul>
+                }
+                else
+                {
+                    <p>No pending bills.</p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    var salesChart =
+        new Chart(
+            document.getElementById('salesChart'),
+            {
+                type: 'bar',
+
+                data: {
+                    labels: ['Sales'],
+
+                    datasets: [{
+                        label: 'Monthly Sales',
+
+                        data: [
+                            @(ViewBag.Sales ?? 0)
+                        ]
+                    }]
+                }
+            });
+
+    var expenseChart =
+        new Chart(
+            document.getElementById('expenseChart'),
+            {
+                type: 'pie',
+
+                data: {
+                    labels: [
+                        'Expenses',
+                        'Pending Bills'
+                    ],
+
+                    datasets: [{
+                        data: [
+                            @(ViewBag.Expenses ?? 0),
+                            @(ViewBag.PendingBills ?? 0)
+                        ]
+                    }]
+                }
+            });
+
+</script>

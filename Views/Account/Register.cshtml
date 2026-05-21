@@ -1,0 +1,48 @@
+﻿@model HREngineeringERP.Models.User
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+
+    <div class="mb-3">
+
+        <label>Username</label>
+
+        <input asp-for="Username"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Password</label>
+
+        <input asp-for="Password"
+               type="password"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Role</label>
+
+        <select asp-for="Role"
+                class="form-control">
+
+            <option>Admin</option>
+
+            <option>Staff</option>
+
+        </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Register
+
+    </button>
+
+</form>

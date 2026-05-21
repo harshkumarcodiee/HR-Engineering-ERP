@@ -1,0 +1,386 @@
+﻿@model HREngineeringERP.ViewModels.InvoiceViewModel
+
+@using HREngineeringERP.Models
+
+@{
+    Layout = null;
+
+    decimal subtotal =
+        (Model.Order.OrderItems
+            ?? new List<OrderItem>())
+        .Sum(i =>
+            i.Quantity * i.Price);
+
+    decimal cgst =
+        subtotal * 9 / 100;
+
+    decimal sgst =
+        subtotal * 9 / 100;
+
+    decimal finalTotal =
+        subtotal + cgst + sgst;
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <title>Invoice</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .main-table td,
+            .main-table th {
+                border: 1px solid black;
+                padding: 6px;
+            }
+
+        .no-border {
+            border: none !important;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+            .header h2 {
+                margin: 0;
+                font-size: 24px;
+            }
+
+            .header p {
+                margin: 2px;
+            }
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .top-section {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+            .top-section td {
+                vertical-align: top;
+                width: 50%;
+            }
+
+        .footer {
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- COMPANY -->
+
+    <div class="header">
+
+        <h2>
+            H R ENGINEERING SERVICES
+        </h2>
+
+        <p>
+
+            B/203 ANANT AKASH BUILDING
+            OLD PALGHAR MANOR ROAD,
+            AMBEDKAR NAGAR VEVOOR,
+            PALGHAR 401404
+
+        </p>
+
+        <p>
+
+            GSTIN :
+            27GRNPS8196F2ZR
+
+        </p>
+
+    </div>
+
+    <!-- BILL TO / SHIP TO -->
+
+    <table class="main-table top-section">
+
+        <tr>
+
+            <td>
+
+                <span class="bold">
+                    BILL TO
+                </span>
+
+                <br /><br />
+
+                @Model.BillTo
+
+                <br />
+
+                GSTIN :
+                27AAJCM8428L1ZU
+
+            </td>
+
+            <td>
+
+                <span class="bold">
+                    SHIP TO
+                </span>
+
+                <br /><br />
+
+                @Model.BillTo
+
+                <br />
+
+                GSTIN :
+                27AAJCM8428L1ZU
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+
+                <span class="bold">
+                    Invoice No:
+                </span>
+
+                @Model.InvoiceNumber
+
+            </td>
+
+            <td>
+
+                <span class="bold">
+                    Invoice Date:
+                </span>
+
+                @Model.InvoiceDate
+               
+
+            </td>
+
+        </tr>
+
+    </table>
+
+    <!-- ITEMS -->
+
+    <table class="main-table">
+
+        <thead>
+
+            <tr>
+
+                <th>SL NO.</th>
+
+                <th>DESCRIPTION</th>
+
+                <th>QT</th>
+
+                <th>RATE</th>
+
+                <th>TOTAL</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int serial = 1;
+            }
+
+            @foreach (var item in Model.Order?.OrderItems
+                        ?? new List<HREngineeringERP.Models.OrderItem>())
+            {
+                <tr>
+
+                    <td class="center">
+                        @serial
+                    </td>
+
+                    <td>
+                        @item.ProductName
+                    </td>
+
+                    <td class="center">
+                        @item.Quantity
+                    </td>
+
+                    <td class="right">
+                        ₹ @item.Price
+                    </td>
+
+                    <td class="right">
+                        ₹ @(item.Quantity* item.Price)
+                    </td>
+
+                </tr>
+
+                serial++;
+            }
+
+            <!-- TOTALS -->
+
+            <tr>
+
+                <td colspan="4"
+                    class="right bold">
+
+                    TAXABLE AMOUNT
+
+                </td>
+
+                <td class="right">
+
+                    ₹ @subtotal
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td colspan="4"
+                    class="right bold">
+
+                    CGST @@9%
+
+                </td>
+
+                <td class="right">
+
+                    ₹ @cgst
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td colspan="4"
+                    class="right bold">
+
+                    SGST @@9%
+
+                </td>
+
+                <td class="right">
+
+                    ₹ @sgst
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td colspan="4"
+                    class="right bold">
+
+                    TOTAL
+
+                </td>
+
+                <td class="right bold">
+
+                    Rs. @finalTotal
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <table class="no-border"
+               style="width:100%;">
+
+            <tr class="no-border">
+
+                <!-- BANK -->
+
+                <td class="no-border">
+
+                    <span class="bold">
+                        Bank AC Detail
+                    </span>
+
+                    <br />
+
+                    Name:
+                    HR ENGINEERING SERVICES
+
+                    <br />
+
+                    AC:
+                    0307102000018364
+
+                    <br />
+
+                    IFSC:
+                    IBKL0000307
+
+                    <br /><br />
+
+                    THANK YOU !
+
+                </td>
+
+                <!-- SIGN -->
+
+                <td class="no-border right">
+
+                    <br /><br /><br /><br />
+
+                    Authorized Sign.
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

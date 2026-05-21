@@ -1,0 +1,35 @@
+﻿@model List<HREngineeringERP.Models.Expense>
+
+<h2>Expenses</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+    Add Expense
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Expense Type</th>
+            <th>Amount</th>
+            <th>Notes</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var expense in Model)
+        {
+            <tr>
+                <td>@expense.ExpenseType</td>
+                <td>@expense.Amount</td>
+                <td>@expense.Notes</td>
+                <td>@expense.ExpenseDate</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,112 @@
+﻿@model dynamic
+
+<h2 class="mb-4">
+    Monthly Attendance Summary
+</h2>
+
+<form method="get"
+      class="mb-4">
+
+    <div class="row">
+
+        <!-- MONTH -->
+
+        <div class="col-md-3">
+
+            <select name="month"
+                    class="form-control">
+
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i"
+                            selected="@(i == ViewBag.SelectedMonth)">
+
+                        @(new System.Globalization.CultureInfo("en-US")
+                                            .DateTimeFormat
+                                            .GetMonthName(i))
+
+                </option>
+                                }
+
+            </select>
+
+        </div>
+
+        <!-- YEAR -->
+
+        <div class="col-md-3">
+
+            <select name="year"
+                    class="form-control">
+
+                @for (int y = 2024; y <= 2035; y++)
+                {
+                    <option value="@y"
+                            selected="@(y == ViewBag.SelectedYear)">
+
+                        @y
+
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <!-- FILTER -->
+
+        <div class="col-md-2">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Filter
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Employee</th>
+
+            <th>Total Working Days</th>
+
+            <th>Total Working Hours</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.EmployeeName
+                </td>
+
+                <td>
+                    @item.TotalDays
+                </td>
+
+                <td>
+                    @Math.Round(item.TotalHours, 2)
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
